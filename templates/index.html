@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPECC IT Support</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;padding:20px}.container{max-width:600px;margin:0 auto;background:#fff;border-radius:15px;box-shadow:0 20px 60px rgba(0,0,0,0.3);overflow:hidden}.header{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:30px;text-align:center}.header h1{font-size:28px;margin-bottom:10px}.form-container{padding:30px}.form-group{margin-bottom:20px}label{display:block;margin-bottom:8px;font-weight:600;color:#333}input,select,textarea{width:100%;padding:12px;border:2px solid #e0e0e0;border-radius:8px;font-size:14px}input:focus,select:focus,textarea:focus{outline:none;border-color:#667eea}textarea{resize:vertical;min-height:100px}.btn{width:100%;padding:15px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:600;cursor:pointer}.btn:hover{opacity:0.9}.alert{padding:15px;margin-bottom:20px;border-radius:8px;font-weight:500}.alert-success{background:#d4edda;color:#155724}.alert-error{background:#f8d7da;color:#721c24}.admin-link{text-align:center;margin-top:20px;padding-top:20px;border-top:1px solid #e0e0e0}.admin-link a{color:#667eea;text-decoration:none;font-weight:600}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>?? CPECC IT Support</h1>
+            <p>Submit your IT concern</p>
+        </div>
+        <div class="form-container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            <form method="POST" action="/submit">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Mobile (WhatsApp) *</label>
+                    <input type="tel" name="mobile" required placeholder="+971XXXXXXXXX" pattern="[+][0-9]{12,15}">
+                </div>
+                <div class="form-group">
+                    <label>Office *</label>
+                    <select name="office" required>
+                        <option value="">Select Office</option>
+                        {% for office in offices %}
+                            <option value="{{ office }}">{{ office }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Project *</label>
+                    <input type="text" name="project" required>
+                </div>
+                <div class="form-group">
+                    <label>Issue Description *</label>
+                    <textarea name="description" required></textarea>
+                </div>
+                <button type="submit" class="btn">?? Submit Ticket</button>
+            </form>
+            <div class="admin-link">
+                <a href="/adminlogin">?? Admin Login</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

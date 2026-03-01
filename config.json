@@ -1,0 +1,18 @@
+{
+  "admins": [
+    {
+      "name": "Sandeep Pillai",
+      "role": "IT Administrator - Bu Hasa",
+      "whatsapp": "971508616174",
+      "telegram": "",
+      "sites": ["OQC-2", "CPECC Buhasa", "PMT Buhasa", "TSF AiP5", "TSF Train 6"]
+    }
+  ],
+  "allowed_offices": [
+    "OQC-2",
+    "CPECC Buhasa",
+    "PMT Buhasa",
+    "TSF AiP5",
+    "TSF Train 6"
+  ]
+}

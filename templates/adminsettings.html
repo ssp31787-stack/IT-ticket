@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Settings</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}body{font-family:'Segoe UI',sans-serif;background:#f5f6fa}.navbar{background:linear-gradient(135deg,#1e3c72 0%,#2a5298 100%);color:#fff;padding:15px 30px;display:flex;justify-content:space-between;align-items:center}.navbar h1{font-size:24px}.navbar-right{display:flex;gap:15px}.btn{padding:10px 20px;border:none;border-radius:6px;cursor:pointer;font-weight:600;text-decoration:none;display:inline-block}.btn-primary{background:#fff;color:#2a5298}.btn-secondary{background:rgba(255,255,255,0.2);color:#fff}.btn-danger{background:#dc3545;color:#fff;font-size:12px;padding:8px 15px}.container{max-width:1200px;margin:0 auto;padding:30px}.settings-card{background:#fff;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);padding:30px;margin-bottom:20px}.section-title{font-size:20px;color:#333;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid #e0e0e0}.form-group{margin-bottom:20px}label{display:block;margin-bottom:8px;font-weight:600;color:#333;font-size:14px}input,textarea,select{width:100%;padding:12px;border:2px solid #e0e0e0;border-radius:8px;font-size:14px}select[multiple]{height:150px}.help-text{font-size:12px;color:#666;margin-top:5px}.alert{padding:15px;margin-bottom:20px;border-radius:8px}.alert-success{background:#d4edda;color:#155724}.alert-error{background:#f8d7da;color:#721c24}.btn-save{width:100%;padding:15px;background:#28a745;color:#fff;font-size:16px;border:none;cursor:pointer}.info-box{background:#fff3cd;border-left:4px solid #ffc107;padding:15px;border-radius:5px;margin-bottom:20px}.admin-item{background:#f8f9fa;padding:15px;border-radius:8px;margin-bottom:15px;display:flex;justify-content:space-between;align-items:start}.admin-info{flex:1}.admin-info h4{margin-bottom:8px}.admin-sites{display:inline-block;padding:3px 8px;background:#e3f2fd;color:#1976d2;border-radius:4px;font-size:12px;margin:2px}
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>⚙️ Settings</h1>
+        <div class="navbar-right">
+            <a href="/admin/dashboard" class="btn btn-secondary">← Back</a>
+            <a href="/admin/logout" class="btn btn-primary">Logout</a>
+        </div>
+    </div>
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="info-box">
+            <strong>⚠️ Important:</strong>
+            After adding/removing admins, restart unified_listener.py for changes to take effect.
+        </div>
+        
+        <div class="settings-card">
+            <h2 class="section-title">➕ Add IT Admin</h2>
+            <form method="POST">
+                <input type="hidden" name="action" value="add_admin">
+                <div class="form-group">
+                    <label>Admin Name *</label>
+                    <input type="text" name="admin_name" required placeholder="e.g., IT Admin - Habshan">
+                </div>
+                <div class="form-group">
+                    <label>WhatsApp Number *</label>
+                    <input type="tel" name="admin_whatsapp" required placeholder="+971XXXXXXXXX">
+                    <div class="help-text">Format: +971508616174 (include + and country code)</div>
+                </div>
+                <div class="form-group">
+                    <label>Telegram ID (Optional)</label>
+                    <input type="text" name="admin_telegram" placeholder="8515241956">
+                    <div class="help-text">Leave empty if not using Telegram</div>
+                </div>
+                <div class="form-group">
+                    <label>Assign to Sites * (Hold Ctrl to select multiple)</label>
+                    <select name="admin_sites" multiple required>
+                        {% for office in config.allowed_offices %}
+                            <option value="{{ office }}">{{ office }}</option>
+                        {% endfor %}
+                    </select>
+                    <div class="help-text">Hold Ctrl and click to select multiple sites</div>
+                </div>
+                <button type="submit" class="btn-save">➕ Add Admin</button>
+            </form>
+        </div>
+        
+        <div class="settings-card">
+            <h2 class="section-title">👥 Current IT Admins</h2>
+            {% if config.admins %}
+                {% for admin in config.admins %}
+                <div class="admin-item">
+                    <div class="admin-info">
+                        <h4>{{ admin.name }}</h4>
+                        <p>📱 WhatsApp: <strong>{{ admin.whatsapp }}</strong></p>
+                        {% if admin.telegram %}
+                            <p>💬 Telegram: <strong>{{ admin.telegram }}</strong></p>
+                        {% endif %}
+                        <p>🏢 Sites: 
+                            {% for site in admin.sites %}
+                                <span class="admin-sites">{{ site }}</span>
+                            {% endfor %}
+                        </p>
+                    </div>
+                    <form method="POST" style="display:inline">
+                        <input type="hidden" name="action" value="delete_admin">
+                        <input type="hidden" name="admin_index" value="{{ loop.index0 }}">
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this admin?')">🗑️ Delete</button>
+                    </form>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p style="color:#666;text-align:center;padding:20px">No admins added yet</p>
+            {% endif %}
+        </div>
+        
+        <div class="settings-card">
+            <h2 class="section-title">🏢 Office Locations</h2>
+            <form method="POST">
+                <input type="hidden" name="action" value="update_offices">
+                <div class="form-group">
+                    <label>Allowed Offices (one per line)</label>
+                    <textarea name="offices" required>{% for office in config.allowed_offices %}{{ office }}
+{% endfor %}</textarea>
+                </div>
+                <button type="submit" class="btn-save">💾 Save Offices</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#1e3c72 0%,#2a5298 100%);min-height:100vh;display:flex;align-items:center;justify-content:center}.login-container{background:#fff;padding:40px;border-radius:15px;box-shadow:0 20px 60px rgba(0,0,0,0.3);width:100%;max-width:400px}.login-header{text-align:center;margin-bottom:30px}.login-header h1{font-size:24px;color:#333;margin-bottom:10px}.form-group{margin-bottom:20px}label{display:block;margin-bottom:8px;font-weight:600;color:#333}input{width:100%;padding:12px;border:2px solid #e0e0e0;border-radius:8px;font-size:14px}input:focus{outline:none;border-color:#2a5298}.btn{width:100%;padding:15px;background:linear-gradient(135deg,#1e3c72 0%,#2a5298 100%);color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:600;cursor:pointer}.alert{padding:12px;margin-bottom:20px;border-radius:8px}.alert-error{background:#f8d7da;color:#721c24}.back-link{text-align:center;margin-top:20px}.back-link a{color:#2a5298;text-decoration:none}
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>🔐 Admin Portal</h1>
+            <p style="color:#666">CPECC IT Support</p>
+        </div>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <form method="POST">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" required autofocus>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit" class="btn">Login</button>
+        </form>
+        <div class="back-link">
+            <a href="/">← Back to Ticket Submission</a>
+        </div>
+    </div>
+</body>
+</html>
+
